@@ -636,7 +636,6 @@ ${feedText.slice(0, 9000)}`;
 // ── Sync with Web Platform (AWS Cloud & Local Flask) ────────────────
 async function syncToLocalFlaskPlatform(payload) {
   const urls = [
-    'http://100.58.169.40/api/sync-lecture',
     'http://127.0.0.1:5000/api/sync-lecture',
     'http://localhost:5000/api/sync-lecture'
   ];
@@ -1526,20 +1525,24 @@ Return ONLY valid JSON with no markdown fences:
 });
 
 // ── AWS Cloud / Backend Communication Helper ──────────────────────────────
-const DEFAULT_AWS_EC2_URL = 'http://100.58.169.40';
+// No remote backend is contacted by default. A backend is used only if the
+// user enters its address in the popup (stored as aws_backend_url).
+const DEFAULT_AWS_EC2_URL = '';
+const LEGACY_DEFAULT_BACKEND = 'http://100.58.169.40'; // earlier built-in default, ignored if found in storage
 
 async function sendToCloudBackend(endpoint, method = 'GET', body = null) {
   let preferredBase = '';
   try {
     const stored = await chrome.storage.local.get(['aws_backend_url']);
     if (stored?.aws_backend_url) {
-      preferredBase = stored.aws_backend_url.replace(/\/+$/, '');
+      const saved = stored.aws_backend_url.replace(/\/+$/, '');
+      if (saved !== LEGACY_DEFAULT_BACKEND) preferredBase = saved;
     }
   } catch (e) {}
 
   const candidateBases = [];
   if (preferredBase) candidateBases.push(preferredBase);
-  if (!candidateBases.includes(DEFAULT_AWS_EC2_URL)) candidateBases.push(DEFAULT_AWS_EC2_URL);
+  if (DEFAULT_AWS_EC2_URL && !candidateBases.includes(DEFAULT_AWS_EC2_URL)) candidateBases.push(DEFAULT_AWS_EC2_URL);
   if (!candidateBases.includes('http://127.0.0.1:5000')) candidateBases.push('http://127.0.0.1:5000');
   if (!candidateBases.includes('http://localhost:5000')) candidateBases.push('http://localhost:5000');
 
