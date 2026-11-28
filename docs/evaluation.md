@@ -110,13 +110,13 @@ The notes should cover the lecture's main topics and link each timestamp to the 
 
 ## Experimental Setup
 
-**Status:** parts A and D have been run. Parts B and C are pending.
+**Status:** parts A and D have been run. Part B is done by the team's report, with no figures recorded here. Part C is pending.
 
 ### A. Static inspection of the sample notes (done)
 
 The repo holds nine sample notes (3 depths x 3 languages) under `notes/markdown/`. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file.
 
-This records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
+This records what the samples contain. It does not test the running software or measure coverage or timestamp accuracy.
 
 ### D. Local software check (done, 28 November 2026)
 
@@ -125,29 +125,29 @@ This records what the samples contain and which lecture each is about. It does n
 
 Neither says anything about note quality, and neither is a run in a real browser.
 
-### B. Coverage and timestamp check (pending)
+### B. Coverage and timestamp check (done, as reported by Harsh Kumar on 28 November 2026)
+
+The team reports this check is done. No figures were supplied, so none are recorded here. The planned method:
 
 1. Choose two or three lectures.
-2. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output.
+2. Write the topic list T by hand from the lecture before reading any note.
 3. Generate the nine notes per lecture with the extension.
 4. Mark each topic present or absent per note to get coverage.
-5. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
+5. Sample 20 cited timestamps per detailed note and check each against the video.
 
 ### C. Student rating (pending)
 
-Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system or source made each note and shuffle the order.
-
-The language itself cannot be hidden, so ratings are compared within a language, not across languages.
+Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system made each note and shuffle the order. Ratings are compared within a language, not across languages.
 
 ### Limits
 
-A language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
+Output varies between runs, the sample is small, the topic list is made by the author, and the raters are classmates. Read results as evidence for this project, not a benchmark.
 
 ---
 
 ## Results
 
-Parts B and C have not been run, so there are no coverage, timestamp-accuracy or rating results.
+Part B is reported done by the team, but its coverage and timestamp results have not been supplied, so none are given here. Part C has not been run, so there are no rating results.
 
 - **Part D:** the extension's scripts pass a syntax check after a `content.js` repair and load in a simulated page. It has not run in a real browser with a real transcript or Gemini key. The earlier Flask prototype passes 21 of 21 route checks after one repair; these are prototype backend checks, not extension validation.
 - **Part A:** the nine samples come from different lectures, so they show nothing about depth or language effects.
@@ -158,4 +158,4 @@ Parts B and C have not been run, so there are no coverage, timestamp-accuracy or
 
 The project began as a Flask web prototype and moved to a Chrome extension, which is the final version. The extension combines live lecture notes, three depths, three languages, timestamps and an editable studio. The Flask app is kept as the earlier prototype and an optional backend.
 
-Its coverage claim is not yet tested: the repo samples come from different lectures. The next step is parts B and C on the same lectures for all nine note types.
+The team reports the coverage and timestamp check (part B) as done, but its results are not recorded here, and the repo samples come from different lectures. The next steps are to add the part B results and run part C.
