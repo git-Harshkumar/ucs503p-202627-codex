@@ -1,8 +1,8 @@
-# harsh’s Journal
+# Harsh's Journal
 
 Roll No. 1024170027
 Name: Harsh Kumar
 
-+  [W1 : Order of flags in compilation
-   command](./w1-ticket-resolution.md)
-+  […]
+The team's development journal for RecallAI is [docs/journal.md](../../docs/journal.md). It is built from the commit history of the source repository and shows the work each commit author did, plus each member's reported area.
+
+No separate week-by-week entry has been written for Harsh. The course template's sample "W1: Order of flags in compilation command" entry was an example, not a record of this project.
