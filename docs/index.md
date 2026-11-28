@@ -78,7 +78,7 @@ See the [evaluation](evaluation.md).
 + [Tutorial](tutorial.md)
 + [API reference](api-reference.md)
 + [Evaluation: claim, setup, results](evaluation.md)
-+ Journals: see the journals section of this site.
++ [Development journal](journal.md) (retrospective, written 28 November 2026)
 
 ## Source
 
