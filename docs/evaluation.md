@@ -4,18 +4,18 @@ members:
   - name: Narmata Goel
     roll_no: 1024170023          # from the report cover page
     group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: Structuring and improving study notes content   # per Harsh Kumar, 28 Nov 2026
-    role: Worked on the structure of the notes and their improvement   # per Harsh Kumar, 28 Nov 2026
+    strength: Structuring study notes and improving note quality   # per Harsh Kumar, 28 Nov 2026
+    role: Designed the notes structure and refined the generated notes   # per Harsh Kumar, 28 Nov 2026
   - name: Riya Sharma
     roll_no: 1024170012          # from the report cover page
     group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: API integration, technical documentation and cloud deployment support   # per Harsh Kumar, 28 Nov 2026
-    role: Worked on API integration and documentation, and helped with AWS deployment   # per Harsh Kumar, 28 Nov 2026
+    strength: API integration, technical documentation and AWS deployment support   # per Harsh Kumar, 28 Nov 2026
+    role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment   # per Harsh Kumar, 28 Nov 2026
   - name: Harsh Kumar
     roll_no: 1024170027          # from the report cover page
     group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: Building browser extensions and AI-powered note generation   # per Harsh Kumar, 28 Nov 2026
-    role: Built the Chrome extension and worked on the note generation   # per Harsh Kumar, 28 Nov 2026
+    strength: Chrome extension development and AI note generation   # per Harsh Kumar, 28 Nov 2026
+    role: Built the Chrome extension and implemented the note generation functionality   # per Harsh Kumar, 28 Nov 2026
 project:
   title: RecallAI                # confirmed by Harsh (the older report PDF calls it LectureLens)
   subtitle: Multilingual study notes that follow a lecture video as you watch.
