@@ -3,17 +3,17 @@ team_name: Codex                 # "Group Name: Codex" on the cover page of the 
 members:
   - name: Harsh Kumar
     roll_no: 1024170027          # from the report cover page
-    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
+    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
     strength: Chrome extension development and AI note generation   # 5-10 words
     role: Built the Chrome extension and implemented the note generation functionality   # 5-15 words
   - name: Riya Sharma
     roll_no: 1024170012          # from the report cover page
-    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
+    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
     strength: API integration, technical documentation and AWS deployment support
     role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment
   - name: Narmata Goel
     roll_no: 1024170023          # confirmed by Harsh earlier; the attached draft repeated 1024170027
-    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
+    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
     strength: Structuring study notes and improving note quality
     role: Designed the notes structure and refined the generated notes
 project:
