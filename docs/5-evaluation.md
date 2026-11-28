@@ -1,0 +1,58 @@
+# Evaluation
+
+Claim, setup and results for RecallAI. This page follows the template of the course.
+
+## About
+
+Students watch long lecture videos and later cannot find what mattered, especially when the lecture language is not the one they think in. RecallAI sits beside a YouTube lecture and writes notes as the video plays. The student picks how short or detailed the notes are and whether they come in English, Hindi or Hinglish. Each note links back to the moment in the video it came from, and the student can edit, highlight, ask questions about the notes, and export them.
+
+## Intent
+
+Lecture videos are now a main source for revision. Re-watching a two-hour lecture before an exam is slow, and taking notes while listening splits attention. The project aims to support students who revise in Hindi or Hinglish and to use what is drawn on the board or slides, not only the spoken words.
+
+Use cases the project targets:
+
+- Live notes beside a lecture while it plays.
+- A short overview or a full detailed set before an exam.
+- Notes in Hindi or Hinglish for students who revise in those languages.
+- Jumping from a note back to the exact point in the video.
+- Asking a question and getting an answer grounded in the saved notes.
+
+Pain points: time spent re-watching, attention lost to note-taking, language barriers, and diagrams that plain-text notes drop.
+
+Claim: automatically generated, timestamp-linked notes at three depths and three languages can give a student usable coverage of a lecture without re-watching it. Section "Experimental Setup" describes how this is to be checked.
+
+## Problem Statement
+
+Let L be a lecture video with ordered topics T and timestamped transcript S. A generator N maps (L, d, g), with depth d in {1, 2, 3} and language g in {English, Hindi, Hinglish}, to notes M(d, g). The objective is that:
+
+1. coverage(M, T) = |{t in T addressed in M}| / |T| is as high as possible;
+2. each timestamp cited in M points to the segment of S where its topic is discussed;
+3. M(1, g), M(2, g), M(3, g) give increasing detail;
+4. all languages carry the same content.
+
+No target value is fixed.
+
+## Experimental Setup
+
+Status: this section describes the evaluation. Only part A has been run; B and C are pending.
+
+**A. Static inspection of the nine sample notes in the repo (done).** The repo holds notes for 3 depths x 3 languages under notes/markdown/. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file. It records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
+
+**B. Coverage and timestamp check (pending).** Choose two or three lectures. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output. Generate the nine notes per lecture with the extension. Mark each topic present or absent per note to get coverage. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
+
+**C. Student rating (pending).** Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system or source made each note and shuffle the order. The language itself cannot be hidden, so ratings are compared within a language, not across languages.
+
+Limits: a language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
+
+How the system works, for the reader: the Chrome extension (extension/) gets transcript text from the YouTube page and calls Gemini directly from the browser with the user's own API key, including Gemini vision on key frames. It can send the notes to the Flask platform (app.py) at localhost:5000. The Whisper transcription and Tesseract OCR scripts in pipeline/ are a separate offline path, not what the extension runs.
+
+## Results
+
+Not yet measured. Parts B and C of the setup have not been run, so there are no coverage, timestamp-accuracy or rating results.
+
+Static artifact observations only (part A): the repo holds nine sample notes (3 depths x 3 languages) and a 121 s generated revision video on Graph Search and BFS. The samples are not from one lecture, so their lengths vary but do not show how depth or language affect output. Timestamps appear in only one file. These observations are not validation.
+
+## Conclusion
+
+RecallAI combines live lecture notes, three depths, three languages, timestamps, an editable studio and a notes platform in one extension and Flask app. Its coverage claim is not yet tested: the repo samples come from different lectures. Next step is parts B and C on the same lectures for all nine note types.
