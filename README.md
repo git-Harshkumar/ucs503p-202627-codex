@@ -22,7 +22,7 @@ An earlier **Flask web prototype** is kept in the repository. It serves sample n
 | `docs/` | Documentation site source (install guide, tutorial, API reference, evaluation, journal) |
 | `docs/academic/` | Team Codex's proposal, progress report and final report (PDF) |
 | `journals/` | Per-member journal folders |
-| `project-proposal/`, `project-report-prototype-stage/`, `project-report-final/` | Course template folders for the LaTeX reports. Each README points to the team's PDF. |
+| `project-proposal/`, `project-report-prototype-stage/`, `project-report-final/` | Course template folders for the LaTeX reports. Each README points to the team's PDF. LaTeX sources exist for the proposal and final report only. The prototype-stage report is the supplied PDF, with no source. |
 
 ## Documentation
 
