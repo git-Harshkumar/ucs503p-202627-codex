@@ -1,12 +1,12 @@
 # Academic documents
 
-Three documents were prepared on 28 November 2026 from the current implementation (RecallAI) and the tests re-run that day. They follow the course proposal template and the college report format. They are not a historical record of earlier milestones, and this page makes no claim about whether or when anything was submitted. Per-member roles are not stated because they have not been recorded.
+Three documents were prepared on 28 November 2026 from the current implementation (RecallAI) and the tests re-run that day. They present the Chrome extension as the final product and the Flask web site as the earlier prototype that came first. They follow the course proposal template and the college report format. They are not a historical record of earlier milestones, and this page makes no claim about whether or when anything was submitted. Per-member roles are not stated because they have not been recorded.
 
 | Document | What it is |
 |---|---|
 | [Project proposal](proposal.pdf) | Proposal following the course template sections. Evaluation metrics are proposed only, with no results. |
-| [Progress report (prototype stage)](progress-report.pdf) | What is implemented, the 16 route checks actually run, known defects and open items. |
-| [Final project report](final-report.pdf) | Analysis, design, implementation and testing in the college report structure, matching the current code. |
+| [Progress report (prototype stage)](progress-report.pdf) | The earlier web prototype and its 21 backend route checks, the extension as the final product and its limited checks, known defects and open items. |
+| [Final project report](final-report.pdf) | Analysis, design, implementation and testing in the college report structure, centred on the extension, matching the current code. |
 
 ## Earlier lab-phase report (older, different project name)
 
