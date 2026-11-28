@@ -29,11 +29,11 @@ project:
   resources:
     deployment_url: TODO-HARSH   # no live demo URL found in the repo or docs
     repo_url: https://github.com/git-Harshkumar/ucs503p-202627-codex
-    documentation_url: https://github.com/git-Harshkumar/ucs503p-202627-codex/tree/master/docs   # GitHub docs folder for now; replace with the Pages URL once it serves the mkdocs site
+    documentation_url: https://git-harshkumar.github.io/ucs503p-202627-codex/
 documentation_details:
-  install_guide: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/install.md
-  tutorials: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/tutorial.md
-  api_reference: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/api-reference.md
+  install_guide: https://git-harshkumar.github.io/ucs503p-202627-codex/install/
+  tutorials: https://git-harshkumar.github.io/ucs503p-202627-codex/tutorial/
+  api_reference: https://git-harshkumar.github.io/ucs503p-202627-codex/api-reference/
   blog_journal: TODO-HARSH       # none found
   academic:   # the older lab-phase report is at docs/academic/ but is not a proposal, progress or submission report
     proposal_pdf_url: TODO-HARSH   # no Codex proposal PDF exists yet; project-proposal/main.pdf is the course template sample
