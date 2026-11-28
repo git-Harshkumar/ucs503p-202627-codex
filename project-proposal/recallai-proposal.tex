@@ -2,7 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{hyperref}
 \usepackage{enumitem}
-\usepackage{graphicx}
+\usepackage{graphicx,float}
 \usepackage{xcolor}
 
 % -----------------------------------------------------
@@ -50,7 +50,7 @@
   Submitted to: \BvrLabInstructorValue \\ \bfseries
   Thapar Institute of Engineering and Technology%
 }
-\author{Team Codex: Narmata Goel (1024170023), Riya Sharma (1024170012), Harsh Kumar (1024170027)}
+\author{Team Codex\\ Narmata Goel (1024170023), Riya Sharma (1024170012)\\ Harsh Kumar (1024170027)}
 \date{28 November 2026}
 \begin{document}
 \maketitle
@@ -62,7 +62,7 @@ Team Codex · Thapar Institute of Engineering and Technology\\
 Submitted to Dr. Raghav B. Venkataramaiyer\\
 Prepared on 28 November 2026 from the current implementation
 
-\begin{longtable}[]{@{}lll@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
 \toprule
 Team member & Roll number & Contribution (as reported by Harsh Kumar, 28 Nov 2026)\tabularnewline
 \midrule
@@ -71,7 +71,7 @@ Narmata Goel & 1024170023 & Designed the notes structure and refined the generat
 Riya Sharma & 1024170012 & Worked with Harsh on APIs, caption extraction and the prototype's AWS deployment; wrote documentation\tabularnewline
 Harsh Kumar & 1024170027 & Built the Chrome extension and note generation; worked with Riya on APIs, captions and AWS\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \textbf{Provenance.} This document was written on 28 November 2026 from the code in the project repository and from tests re-run on that date. It is not a historical record of earlier milestones and does not claim any earlier submission. Items not yet measured or not yet done are marked as such. Member contributions are as reported by Harsh Kumar on 28 November 2026 and have not been checked against the commit history.
 
@@ -164,8 +164,9 @@ This is an engineering course project. We focus on workflow, integration and dep
 \hypertarget{architecture}{%
 \subsection{Architecture}\label{architecture}}
 
-\begin{figure}
+\begin{figure}[H]
 \centering
+\includegraphics[width=0.9\linewidth,height=0.4\textheight,keepaspectratio]{arch.png}
 \caption{Proposed architecture: the extension is the final product; the Flask and AWS backend is optional.}
 \end{figure}
 
@@ -185,7 +186,7 @@ This is an engineering course project. We focus on workflow, integration and dep
 
 The following are \textbf{proposed} metrics and targets. No result is reported here.
 
-\begin{longtable}[]{@{}lll@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
 \toprule
 Metric & How to measure & Proposed target\tabularnewline
 \midrule
@@ -195,7 +196,7 @@ Note usefulness & Short rating by a small group of student users (1 to 5) & to b
 Language fidelity & Reviewer check of Hindi and Hinglish notes against English notes for the same lecture & to be agreed\tabularnewline
 Feature correctness & Automated route tests for the prototype backend; syntax and load checks for the extension & all tests pass\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{pilot-validation-plan}{%
 \subsection{Pilot validation plan}\label{pilot-validation-plan}}
@@ -242,7 +243,7 @@ The notes engine is an external hosted model. Availability and quota are therefo
 \hypertarget{risks-and-mitigations}{%
 \section{Risks and mitigations}\label{risks-and-mitigations}}
 
-\begin{longtable}[]{@{}ll@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
 \toprule
 Risk & Mitigation\tabularnewline
 \midrule
@@ -253,7 +254,7 @@ API quota or key problems & Model fallback, caching, explicit missing-key error.
 Cloud cost & Infrastructure defined as code so it can be created and destroyed on demand.\tabularnewline
 Code regressions & Automated route tests and syntax checks before each release.\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{summary}{%
 \section{Summary}\label{summary}}
