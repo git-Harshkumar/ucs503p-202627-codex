@@ -1,0 +1,263 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{hyperref}
+\usepackage{enumitem}
+\usepackage{graphicx}
+\usepackage{xcolor}
+
+% -----------------------------------------------------
+% bvraghav-tiet-ucs503p-article.sty
+% -----------------------------------------------------
+
+% Variable: Lab Instructor
+\makeatletter \newcommand{\BvrSetLabInstructor}[1]{%
+  \gdef\Bvr@LabInstructor{#1}}
+% default
+\newcommand{\Bvr@LabInstructor}{Dr. Raghav %
+  B. Venkataramaiyer}
+% public accessor
+\newcommand{\BvrLabInstructorValue}{\Bvr@LabInstructor}
+\makeatother
+
+% Add subtitle
+\usepackage{titling}
+% -- Set title bold
+\pretitle{\begin{center}\bfseries\fontsize{18bp}{18bp}\selectfont}
+\makeatletter
+\newcommand{\BvrSubtitle}[1]{%
+  \posttitle{%
+    \par\end{center}
+    \begin{center}\large#1\end{center}
+    \vskip 0.5em}%
+}
+\makeatother
+
+% Hints in the section title(s)
+\newcommand{\BvrHint}[1]{%
+  {\normalfont\normalsize\itshape\hfill #1}}
+
+% -----------------------------------------------------
+
+\usepackage{longtable,booktabs,array}
+\providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+\providecommand{\pandocbounded}[1]{#1}
+\usepackage{fontspec}
+\setmainfont{Latin Modern Roman}
+\title{RecallAI}
+\BvrSetLabInstructor{Dr. Raghav B. Venkataramaiyer}
+\BvrSubtitle{%
+  Project Proposal for UCS503P \\
+  Submitted to: \BvrLabInstructorValue \\ \bfseries
+  Thapar Institute of Engineering and Technology%
+}
+\author{Team Codex: Narmata Goel (1024170023), Riya Sharma (1024170012), Harsh Kumar (1024170027)}
+\date{28 November 2026}
+\begin{document}
+\maketitle
+
+
+Project Proposal for UCS503P
+
+Team Codex · Thapar Institute of Engineering and Technology\\
+Submitted to Dr. Raghav B. Venkataramaiyer\\
+Prepared on 28 November 2026 from the current implementation
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+Team member & Roll number & Contribution (as reported by Harsh Kumar, 28 Nov 2026)\tabularnewline
+\midrule
+\endhead
+Narmata Goel & 1024170023 & Designed the notes structure and refined the generated notes\tabularnewline
+Riya Sharma & 1024170012 & Worked with Harsh on APIs, caption extraction and the prototype's AWS deployment; wrote documentation\tabularnewline
+Harsh Kumar & 1024170027 & Built the Chrome extension and note generation; worked with Riya on APIs, captions and AWS\tabularnewline
+\bottomrule
+\end{longtable}
+
+\textbf{Provenance.} This document was written on 28 November 2026 from the code in the project repository and from tests re-run on that date. It is not a historical record of earlier milestones and does not claim any earlier submission. Items not yet measured or not yet done are marked as such. Member contributions are as reported by Harsh Kumar on 28 November 2026 and have not been checked against the commit history.
+
+\hypertarget{higher-order-goal-...-secondary-framing}{%
+\section{\texorpdfstring{Higher-order goal {... secondary framing}}{Higher-order goal ... secondary framing}}\label{higher-order-goal-...-secondary-framing}}
+
+Make recorded lectures easier to learn from. Students lose time scrubbing through long videos to find what matters. The engineering objective is to turn \emph{lecture video into structured, revisable study notes} in the language a student actually thinks in, as a measurable and deployable piece of software.
+
+\hypertarget{time-to-value-...-primary-heuristic}{%
+\section{\texorpdfstring{Time-to-value {... primary heuristic}}{Time-to-value ... primary heuristic}}\label{time-to-value-...-primary-heuristic}}
+
+\begin{itemize}
+\tightlist
+\item
+  Deliver the smallest useful loop first: a web prototype that serves lecture notes, then move to a Chrome extension that puts notes beside a YouTube video. The extension is the final version.
+\item
+  Add depth levels, languages, saving and search as later increments, each usable on its own.
+\item
+  Success in the first iteration is defined by what can be run and observed, then improved from feedback.
+\end{itemize}
+
+\hypertarget{problem-statement}{%
+\section{Problem Statement}\label{problem-statement}}
+
+Students watching lecture videos face several problems:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Time cost:} a one-hour lecture takes an hour to revise; there is no quick way to review it at a chosen depth.
+\item
+  \textbf{Language barrier:} many Indian students think in Hindi or Hinglish, while most technical lectures are in English.
+\item
+  \textbf{Scattered notes:} notes live in separate documents and are hard to search later.
+\item
+  \textbf{Passive viewing:} there is little support for pausing, annotating and recalling.
+\end{itemize}
+
+\hypertarget{proposed-solution-...-software-proposition}{%
+\section{\texorpdfstring{Proposed Solution {... Software proposition}}{Proposed Solution ... Software proposition}}\label{proposed-solution-...-software-proposition}}
+
+\hypertarget{overview}{%
+\subsection{Overview}\label{overview}}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Browser extension (Chrome, Manifest V3), the final product.} It adds a sidebar to YouTube and generates notes from the video transcript.
+\item
+  \textbf{Three depth levels} (overview, summary, detailed) and \textbf{three languages} (English, Hindi, Hinglish).
+\item
+  \textbf{Web prototype (Flask), built first.} It serves notes, sticky notes and a dashboard, and is kept as the earlier prototype and as an optional backend the extension can sync to.
+\item
+  \textbf{Optional cloud storage} (S3 for documents, DynamoDB for metadata and chunks) for saving and searching lectures.
+\end{itemize}
+
+\hypertarget{core-workflow}{%
+\subsection{Core workflow}\label{core-workflow}}
+
+\begin{enumerate}
+\tightlist
+\item
+  The student opens a YouTube lecture; the extension detects the video and loads its captions.
+\item
+  The student picks a depth level and a language.
+\item
+  The extension sends the transcript to the Gemini API and shows the returned Markdown notes in the sidebar.
+\item
+  The student edits, exports or prints the notes in the extension, and optionally syncs them to the backend for later search.
+\end{enumerate}
+
+\hypertarget{operational-constraints-for-an-educational-setting}{%
+\subsection{Operational constraints for an educational setting}\label{operational-constraints-for-an-educational-setting}}
+
+\begin{itemize}
+\tightlist
+\item
+  Run in an ordinary browser on a modest laptop; no local GPU.
+\item
+  Rely on an existing hosted model API rather than new research algorithms; the focus is workflow and system correctness.
+\item
+  The user supplies their own Gemini API key; no key is shipped with the code.
+\end{itemize}
+
+\hypertarget{solution-approach-...-engineering-focus}{%
+\section{\texorpdfstring{Solution Approach {... Engineering focus}}{Solution Approach ... Engineering focus}}\label{solution-approach-...-engineering-focus}}
+
+This is an engineering course project. We focus on workflow, integration and deployability, not on novel algorithms.
+
+\hypertarget{architecture}{%
+\subsection{Architecture}\label{architecture}}
+
+\begin{figure}
+\centering
+\caption{Proposed architecture: the extension is the final product; the Flask and AWS backend is optional.}
+\end{figure}
+
+\hypertarget{delivery-enablers}{%
+\subsection{Delivery enablers}\label{delivery-enablers}}
+
+\begin{itemize}
+\tightlist
+\item
+  Terraform describes the AWS resources (S3 bucket, two DynamoDB tables, IAM role, security group, EC2 instance).
+\item
+  Documentation is built with MkDocs and published through GitHub Actions and GitHub Pages.
+\end{itemize}
+
+\hypertarget{evaluation-criterion-...-proposed-not-yet-measured}{%
+\section{\texorpdfstring{Evaluation Criterion {... proposed, not yet measured}}{Evaluation Criterion ... proposed, not yet measured}}\label{evaluation-criterion-...-proposed-not-yet-measured}}
+
+The following are \textbf{proposed} metrics and targets. No result is reported here.
+
+\begin{longtable}[]{@{}lll@{}}
+\toprule
+Metric & How to measure & Proposed target\tabularnewline
+\midrule
+\endhead
+Time to first notes & Seconds from clicking generate to notes shown, on a sample of lectures & to be agreed\tabularnewline
+Note usefulness & Short rating by a small group of student users (1 to 5) & to be agreed\tabularnewline
+Language fidelity & Reviewer check of Hindi and Hinglish notes against English notes for the same lecture & to be agreed\tabularnewline
+Feature correctness & Automated route tests for the prototype backend; syntax and load checks for the extension & all tests pass\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{pilot-validation-plan}{%
+\subsection{Pilot validation plan}\label{pilot-validation-plan}}
+
+Run the tool on a few lectures with a handful of classmates, collect ratings and issues, and iterate. Not yet carried out.
+
+\hypertarget{scalability}{%
+\section{Scalability}\label{scalability}}
+
+Notes generation happens in the user's browser against the Gemini API, so server load is limited to saving and search. DynamoDB and S3 scale with usage. Gemini rate limits and per-user keys are the main constraint; the extension already falls back across several Flash models when one request fails.
+
+\hypertarget{engine-availability-heuristic}{%
+\section{Engine availability heuristic}\label{engine-availability-heuristic}}
+
+The notes engine is an external hosted model. Availability and quota are therefore outside our control. We mitigate by trying fallback models, caching generated notes in browser storage, and showing a clear error when no key is configured.
+
+\hypertarget{project-scope-and-deliverables}{%
+\section{Project scope and deliverables}\label{project-scope-and-deliverables}}
+
+\hypertarget{initial-deliverable-prototype-stage}{%
+\subsection{Initial deliverable (prototype stage)}\label{initial-deliverable-prototype-stage}}
+
+\begin{itemize}
+\tightlist
+\item
+  Flask web prototype serving sample notes at three levels and three languages.
+\item
+  Sticky notes, lecture timeline and printable export in the prototype.
+\end{itemize}
+
+\hypertarget{final-deliverable}{%
+\subsection{Final deliverable}\label{final-deliverable}}
+
+\begin{itemize}
+\tightlist
+\item
+  Chrome extension sidebar generating notes for a YouTube video, with the studio, Ask AI and export.
+\item
+  Optional sync to the backend, cloud save and search.
+\item
+  Documentation site and user tutorial.
+\end{itemize}
+
+\hypertarget{risks-and-mitigations}{%
+\section{Risks and mitigations}\label{risks-and-mitigations}}
+
+\begin{longtable}[]{@{}ll@{}}
+\toprule
+Risk & Mitigation\tabularnewline
+\midrule
+\endhead
+Videos without captions & Show a clear message; the extension also asks the background script for a transcript fallback.\tabularnewline
+Model output errors & Keep notes editable; ask reviewers to check technical content.\tabularnewline
+API quota or key problems & Model fallback, caching, explicit missing-key error.\tabularnewline
+Cloud cost & Infrastructure defined as code so it can be created and destroyed on demand.\tabularnewline
+Code regressions & Automated route tests and syntax checks before each release.\tabularnewline
+\bottomrule
+\end{longtable}
+
+\hypertarget{summary}{%
+\section{Summary}\label{summary}}
+
+RecallAI converts YouTube lectures into multilingual, multi-depth study notes beside the video. The project starts from a web prototype and ends as a Chrome extension, which is the final version; the web backend and cloud storage are optional. The proposal fixes the scope, architecture and evaluation plan; measurement is still to be done.
+
+\end{document}
