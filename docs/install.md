@@ -14,12 +14,14 @@
 The extension works on its own: transcript capture and
 note generation need only the browser and the Gemini key.
 After generating notes, the extension tries to sync them
-to a backend and carries on if none answers. Its
-`background.js` tries a built-in AWS address first
-(`http://100.58.169.40`), then `127.0.0.1:5000` and
-`localhost:5000`. Change or remove those addresses in
-`code/extension/background.js` and `manifest.json` if you
-do not want notes sent to them.
+to a Flask backend on the same computer (`127.0.0.1:5000`,
+then `localhost:5000`) and carries on if none answers. It
+does not contact any remote server by default. An earlier
+version tried a built-in AWS address first; that default
+was removed on 28 November 2026 (the team's AWS server was
+reported stopped). To use a remote backend, enter its
+address under **Configure** in the extension popup. A saved
+copy of the old built-in address is ignored.
 
 ## Earlier web prototype and optional backend (Flask)
 
