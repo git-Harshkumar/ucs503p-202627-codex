@@ -76,7 +76,8 @@ See the [evaluation](evaluation.md).
 
 + [Install guide](install.md)
 + [Tutorial](tutorial.md)
-+ [API reference](api-reference.md)
++ [API reference](api-reference.md) (Flask prototype routes)
++ [Extension message interface and design limits](extension-interface.md)
 + [Evaluation: claim, setup, results](evaluation.md)
 + [Development journal](journal.md) (retrospective, written 28 November 2026)
 
