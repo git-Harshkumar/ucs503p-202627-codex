@@ -928,6 +928,7 @@ def api_delete_note(note_id):
         return jsonify({"ok": False, "error": str(e)}), 500
 
 
+@app.route("/api/notes/<level>/<lang>")
 def get_notes(level, lang):
     pattern  = NOTE_PATTERNS.get(level.lower())
     if not pattern:
