@@ -294,7 +294,7 @@ document.addEventListener('DOMContentLoaded', async () => {
   const backendStatusMsg = document.getElementById('backend-status-msg');
 
   chrome.storage.local.get(['aws_backend_url'], res => {
-    if (backendInput) backendInput.value = res.aws_backend_url || 'http://100.58.169.40';
+    if (backendInput) backendInput.value = (res.aws_backend_url && res.aws_backend_url !== 'http://100.58.169.40') ? res.aws_backend_url : '';
   });
 
   changeBackendBtn?.addEventListener('click', () => {
@@ -302,13 +302,17 @@ document.addEventListener('DOMContentLoaded', async () => {
   });
 
   saveBackendBtn?.addEventListener('click', async () => {
-    const urlVal = backendInput?.value?.trim() || 'http://100.58.169.40';
-    await chrome.storage.local.set({ aws_backend_url: urlVal });
+    const urlVal = backendInput?.value?.trim() || '';
+    if (urlVal) {
+      await chrome.storage.local.set({ aws_backend_url: urlVal });
+    } else {
+      await chrome.storage.local.remove('aws_backend_url');
+    }
     if (backendStatusMsg) {
-      backendStatusMsg.textContent = 'Saved! Pointing to: ' + urlVal;
+      backendStatusMsg.textContent = urlVal ? 'Saved! Pointing to: ' + urlVal : 'Cleared. Sync stays on this computer only.';
       backendStatusMsg.style.color = 'var(--emerald)';
       setTimeout(() => {
-        backendStatusMsg.textContent = 'Cloud Server: ' + urlVal;
+        backendStatusMsg.textContent = urlVal ? 'Cloud Server: ' + urlVal : 'Cloud server: none (local sync only)';
         backendStatusMsg.style.color = 'var(--muted)';
         backendEditArea?.classList.add('hidden');
       }, 1800);
