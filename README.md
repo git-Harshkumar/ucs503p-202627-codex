@@ -6,11 +6,14 @@ ODD).
 There are 3 reports in LaTeX format, namely *a*)
 Project Proposal, *b*) Project Report Prototype Stage,
 and *c*) Project Report Final -- each in their
-respective folders.
+respective folders.  Team Codex's three reports are PDFs
+in [docs/academic](docs/academic/index.md), and each
+report folder points to its PDF.
 
 Journals are stacked under the folder `journals`, one
 folder for each team member.  A sample entry has been
-made for example.
+made for example.  The team's development journal, built
+from the commit history, is [docs/journal.md](docs/journal.md).
 
 The source code is contained within the folder `code`.
 
