@@ -30,15 +30,21 @@ Every row is one commit in the earlier repository. Dates are the commit's author
 - The branding was changed to RecallAI on 31 Aug 2026.
 - The Chrome extension first appears on 20 Oct 2026. After that, the commits touch the extension.
 - Fourteen of the 15 commits are by Harsh Kumar, including the 17 Nov 2026 merge. One is by Narmata Goel (3 Nov 2026); the merge brought it into the main branch.
-- No commits by Riya Sharma appear in this repository.
+- No commits by Riya Sharma appear in this repository, so her work is not visible in this history.
 
 ## Who did what
 
 As reported by Harsh Kumar on 28 November 2026:
 
 - Harsh Kumar built the Chrome extension and the note generation.
-- Riya Sharma did the API integration and documentation, and helped with the AWS deployment of the prototype.
 - Narmata Goel worked on the notes structure and on improving the notes.
+- Riya Sharma worked on four things:
+    - API integration, together with Harsh Kumar.
+    - Caption extraction, together with Harsh Kumar.
+    - The AWS deployment of the prototype, together with Harsh Kumar.
+    - The documentation.
+
+Harsh Kumar and Riya Sharma worked together on the API integration, the caption extraction and the AWS deployment. The split inside those shared parts was not described.
 
 The git history confirms the commits listed above. The rest is the team's own account.
 
