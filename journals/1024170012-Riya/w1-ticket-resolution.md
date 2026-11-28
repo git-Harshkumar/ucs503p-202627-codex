@@ -1,4 +1,4 @@
-> **Course template sample.** This is the example journal entry supplied with the course template. It is not an account of work on RecallAI. The team's journal is in [docs/journal.md](../../docs/journal.md).
+> **Course template sample.** This is the example journal entry supplied with the course template. It is not an account of work on RecallAI. The team's journal is in [development journal](https://git-harshkumar.github.io/ucs503p-202627-codex/journal/).
 
 # Week 1 : Order of Flags in Compilation Command
 
