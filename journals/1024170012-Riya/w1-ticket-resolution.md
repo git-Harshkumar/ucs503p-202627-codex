@@ -1,3 +1,5 @@
+> **Course template sample.** This is the example journal entry supplied with the course template. It is not an account of work on RecallAI. The team's journal is in [docs/journal.md](../../docs/journal.md).
+
 # Week 1 : Order of Flags in Compilation Command
 
 # Order of Flags
@@ -56,4 +58,3 @@ output_filename : dependency1 dependency2 [...]
 _Assuming that the_ `shell_command` *accepts a flag*
 `-o` *for output filename and a list of input*
 *filenames to process.*
-
