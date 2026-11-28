@@ -35,10 +35,10 @@ documentation_details:
   tutorials: https://git-harshkumar.github.io/ucs503p-202627-codex/tutorial/
   api_reference: https://git-harshkumar.github.io/ucs503p-202627-codex/api-reference/
   blog_journal: TODO-HARSH       # none found
-  academic:   # the older lab-phase report is at docs/academic/ but is not a proposal, progress or submission report
-    proposal_pdf_url: TODO-HARSH   # no Codex proposal PDF exists yet; project-proposal/main.pdf is the course template sample
-    progress_pdf_url: TODO-HARSH
-    submission_pdf_url: TODO-HARSH
+  academic:   # three reports prepared 2026-11-28 at docs/academic/; the older lab-phase report is kept there unchanged
+    proposal_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/proposal.pdf   # prepared 2026-11-28 from the current implementation; not a record of an earlier submission
+    progress_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/progress-report.pdf   # prepared 2026-11-28; includes real test results and known defects
+    submission_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/final-report.pdf   # prepared 2026-11-28 in the college report format; the older lab-phase PDF is kept separately
 extra:
   # Nothing confirmed. summary/summary.mp4 in the repo is a generated
   # revision video of an MIT 6.006 lecture, not a project pitch. Add a pitch
