@@ -82,9 +82,11 @@ No target value is fixed.
 
 ## Experimental Setup
 
-Status: this section describes the evaluation. Only part A has been run; B and C are pending.
+Status: this section describes the evaluation. Parts A and D have been run; B and C are pending.
 
 **A. Static inspection of the nine sample notes in the repo (done).** The repo holds notes for 3 depths x 3 languages under notes/markdown/. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file. It records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
+
+**D. Local software check (done, 28 November 2026).** Route tests with the Flask test client on a copy of code/, using a dummy key and no Gemini or AWS access, plus a syntax check of all extension scripts and a load of content.js in a simulated page. It checks that the code runs and its routes respond; it says nothing about note quality.
 
 **B. Coverage and timestamp check (pending).** Choose two or three lectures. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output. Generate the nine notes per lecture with the extension. Mark each topic present or absent per note to get coverage. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
 
@@ -96,9 +98,11 @@ How the system works, for the reader: the Chrome extension (extension/) gets tra
 
 ## Results
 
-Not yet measured. Parts B and C of the setup have not been run, so there are no coverage, timestamp-accuracy or rating results.
+Parts B and C have not been run, so there are no coverage, timestamp-accuracy or rating results.
 
-Static artifact observations only (part A): the repo holds nine sample notes (3 depths x 3 languages) and a 121 s generated revision video on Graph Search and BFS. The samples are not from one lecture, so their lengths vary but do not show how depth or language affect output. Timestamps appear in only one file. These observations are not validation.
+Part D: 21 of 21 route checks pass after two code repairs (syntax errors in content.js and a dashboard notes route that had lost its decorator). The extension has not been run end to end with a real transcript or Gemini key.
+
+Part A: nine sample notes from different lectures, so their lengths do not show depth or language effects. These observations are not validation.
 
 ## Conclusion
 
