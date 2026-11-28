@@ -11,7 +11,17 @@
    click the RecallAI icon, paste the key and choose
    **Verify & Save**. The key is stored in the browser.
 
-## Flask platform (optional)
+The extension works on its own: transcript capture and
+note generation need only the browser and the Gemini key.
+After generating notes, the extension tries to sync them
+to a backend and carries on if none answers. Its
+`background.js` tries a built-in AWS address first
+(`http://100.58.169.40`), then `127.0.0.1:5000` and
+`localhost:5000`. Change or remove those addresses in
+`code/extension/background.js` and `manifest.json` if you
+do not want notes sent to them.
+
+## Earlier web prototype and optional backend (Flask)
 
 ``` shell
 cd code
