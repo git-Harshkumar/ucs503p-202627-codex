@@ -1,21 +1,21 @@
 ---
 team_name: Codex                 # "Group Name: Codex" on the cover page of the team's UCS503 report PDF
 members:
-  - name: Narmata Goel
-    roll_no: 1024170023          # from the report cover page
-    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: Structuring study notes and improving note quality   # per Harsh Kumar, 28 Nov 2026
-    role: Designed the notes structure and refined the generated notes   # per Harsh Kumar, 28 Nov 2026
-  - name: Riya Sharma
-    roll_no: 1024170012          # from the report cover page
-    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: API integration, technical documentation and AWS deployment support   # per Harsh Kumar, 28 Nov 2026
-    role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment   # per Harsh Kumar, 28 Nov 2026
   - name: Harsh Kumar
     roll_no: 1024170027          # from the report cover page
-    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
-    strength: Chrome extension development and AI note generation   # per Harsh Kumar, 28 Nov 2026
-    role: Built the Chrome extension and implemented the note generation functionality   # per Harsh Kumar, 28 Nov 2026
+    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    strength: Chrome extension development and AI note generation   # 5-10 words
+    role: Built the Chrome extension and implemented the note generation functionality   # 5-15 words
+  - name: Riya Sharma
+    roll_no: 1024170012          # from the report cover page
+    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    strength: API integration, technical documentation and AWS deployment support
+    role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment
+  - name: Narmata Goel
+    roll_no: 1024170023          # confirmed by Harsh earlier; the attached draft repeated 1024170027
+    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    strength: Structuring study notes and improving note quality
+    role: Designed the notes structure and refined the generated notes
 project:
   title: RecallAI                # confirmed by Harsh (the older report PDF calls it LectureLens)
   subtitle: Multilingual study notes that follow a lecture video as you watch.
