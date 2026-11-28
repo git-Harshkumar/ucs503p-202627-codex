@@ -2,7 +2,7 @@
 
 ## Lab-phase report (older, different project name)
 
-[lab-phase-report-lecturelens.pdf](lab-phase-report-lecturelens.pdf) is the 15-page report the team submitted earlier to Dr. Raghav B. Venkataramaiyer. It is kept here unchanged.
+[lab-phase-report-lecturelens.pdf](lab-phase-report-lecturelens.pdf) is the 15-page lab-phase report supplied by the team, addressed to Dr. Raghav B. Venkataramaiyer. It is kept here unchanged. This page makes no claim about whether or when it was submitted.
 
 It is not the project proposal, the prototype-stage report or the final report, and it is not listed in those slots. Read it with these differences in mind:
 
