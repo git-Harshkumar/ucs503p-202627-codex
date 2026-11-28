@@ -1,7 +1,8 @@
 # API reference
 
-Routes of the Flask platform (`code/app.py`), read from
-the source. Unless noted, all `/api/*` routes need a
+Routes of the Flask web prototype (`code/app.py`), read
+from the source. The Chrome extension is the final
+product; it can optionally sync to these routes. Unless noted, all `/api/*` routes need a
 `GEMINI_API_KEY` to be set. `level` is `overview`,
 `summary` or `detailed`; `lang` is a language slug such
 as `english`, `hindi` or `hinglish`.
