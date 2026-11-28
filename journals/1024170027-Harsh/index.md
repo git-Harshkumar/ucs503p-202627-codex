@@ -3,6 +3,7 @@
 Roll No. 1024170027
 Name: Harsh Kumar
 
-The team's development journal for RecallAI is [docs/journal.md](../../docs/journal.md). It is built from the commit history of the source repository and shows the work each commit author did, plus each member's reported area.
++ [Retrospective journal for RecallAI](./retrospective-journal.md): commits recorded under this Git name and the reported contribution
++ [W1 sample entry from the course template](./w1-ticket-resolution.md) (not project work)
 
-No separate week-by-week entry has been written for Harsh. The course template's sample "W1: Order of flags in compilation command" entry was an example, not a record of this project.
+The team's full development journal is [development journal](https://git-harshkumar.github.io/ucs503p-202627-codex/journal/). It was written on 28 November 2026 from the commit history, so it has no weekly entries.
