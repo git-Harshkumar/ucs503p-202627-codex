@@ -1,14 +1,18 @@
 # Academic documents
 
-## Lab-phase report (older, different project name)
+Three documents were prepared on 28 November 2026 from the current implementation (RecallAI) and the tests re-run that day. They follow the course proposal template and the college report format. They are not a historical record of earlier milestones, and this page makes no claim about whether or when anything was submitted. Per-member roles are not stated because they have not been recorded.
 
-[lab-phase-report-lecturelens.pdf](lab-phase-report-lecturelens.pdf) is the 15-page lab-phase report supplied by the team, addressed to Dr. Raghav B. Venkataramaiyer. It is kept here unchanged. This page makes no claim about whether or when it was submitted.
+| Document | What it is |
+|---|---|
+| [Project proposal](proposal.pdf) | Proposal following the course template sections. Evaluation metrics are proposed only, with no results. |
+| [Progress report (prototype stage)](progress-report.pdf) | What is implemented, the 16 route checks actually run, known defects and open items. |
+| [Final project report](final-report.pdf) | Analysis, design, implementation and testing in the college report structure, matching the current code. |
 
-It is not the project proposal, the prototype-stage report or the final report, and it is not listed in those slots. Read it with these differences in mind:
+## Earlier lab-phase report (older, different project name)
+
+[lab-phase-report-lecturelens.pdf](lab-phase-report-lecturelens.pdf) is the 15-page lab-phase report supplied by the team, addressed to Dr. Raghav B. Venkataramaiyer. It is kept here unchanged and is not listed in the slots above. Read it with these differences in mind:
 
 - It calls the project "LectureLens". The project is now named RecallAI.
 - It describes a `POST /process` route and a Whisper step called from the extension through the Flask server. The current `code/app.py` has no `/process` route, and the extension calls Gemini directly from the browser. The Whisper and OCR scripts are a separate offline pipeline.
 - It says the extension supports French. The extension manifest lists English, Hindi and Hinglish.
 - Its test table marks every case as Pass without logs. These results have not been re-run.
-
-The proposal, prototype-stage and final reports are not yet added.
