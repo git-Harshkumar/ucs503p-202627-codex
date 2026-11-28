@@ -3,17 +3,17 @@ team_name: Codex                 # "Group Name: Codex" on the cover page of the 
 members:
   - name: Narmata Goel
     roll_no: 1024170023          # from the report cover page
-    group: 3C5A                  # template default; confirm each member's actual group
+    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
     strength: TODO-TEAM          # 5-10 words
     role: TODO-TEAM              # 5-15 words
   - name: Riya Sharma
     roll_no: 1024170012          # from the report cover page
-    group: 3C5A
+    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
     strength: TODO-TEAM
     role: TODO-TEAM
   - name: Harsh Kumar
     roll_no: 1024170027          # from the report cover page
-    group: 3C5A
+    group: TODO-TEAM             # actual group unconfirmed; 3C5A was only the template default
     strength: TODO-TEAM
     role: TODO-TEAM
 project:
