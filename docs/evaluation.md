@@ -72,14 +72,11 @@ Claim: automatically generated, timestamp-linked notes at three depths and three
 
 ## Problem Statement
 
-Let L be a lecture video with ordered topics T and timestamped transcript S. A generator N maps (L, d, g), with depth d in {1, 2, 3} and language g in {English, Hindi, Hinglish}, to notes M(d, g). The objective is that:
+Students need lecture notes that are easy to revise without losing important information. RecallAI aims to convert a lecture video into notes based on the student's chosen detail level and language:
 
-1. coverage(M, T) = |{t in T addressed in M}| / |T| is as high as possible;
-2. each timestamp cited in M points to the segment of S where its topic is discussed;
-3. M(1, g), M(2, g), M(3, g) give increasing detail;
-4. all languages carry the same content.
+N(video, detail level, language) = notes
 
-No target value is fixed.
+The notes should cover the lecture's main topics and link each timestamp to the relevant moment in the video. Overview, summary and detailed modes should provide progressively more detail. English, Hindi and Hinglish versions should preserve the same meaning at each level. The problem is to meet these requirements together within the Chrome extension.
 
 ## Experimental Setup
 
