@@ -3,17 +3,17 @@ team_name: Codex                 # "Group Name: Codex" on the cover page of the 
 members:
   - name: Harsh Kumar
     roll_no: 1024170027          # from the report cover page
-    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
     strength: Chrome extension development and AI note generation   # 5-10 words
     role: Built the Chrome extension and implemented the note generation functionality   # 5-15 words
   - name: Riya Sharma
     roll_no: 1024170012          # from the report cover page
-    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
     strength: API integration, technical documentation and AWS deployment support
     role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment
   - name: Narmata Goel
     roll_no: 1024170023          # confirmed by Harsh earlier; the attached draft repeated 1024170027
-    group: Codex                 # as entered by Harsh Kumar; same as team name, class group not confirmed
+    group: TODO-GROUP            # ALL CAPS class group, not confirmed; "Codex" is the team name, 3C5A was only the template default
     strength: Structuring study notes and improving note quality
     role: Designed the notes structure and refined the generated notes
 project:
@@ -94,8 +94,6 @@ Status: this section describes the evaluation. Parts A and D have been run; B an
 **C. Student rating (pending).** Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system or source made each note and shuffle the order. The language itself cannot be hidden, so ratings are compared within a language, not across languages.
 
 Limits: a language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
-
-How the system works, for the reader: the Chrome extension (extension/) gets transcript text from the YouTube page and calls Gemini directly from the browser with the user's own API key, including Gemini vision on key frames. It can optionally send the notes to a backend, the Flask app (app.py), which is the earlier web prototype. The Whisper transcription and Tesseract OCR scripts in pipeline/ are a separate offline path, not what the extension runs.
 
 ## Results
 
