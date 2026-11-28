@@ -1,6 +1,6 @@
 # Academic documents
 
-Three documents were prepared on 28 November 2026 from the current implementation (RecallAI) and the tests re-run that day. They present the Chrome extension as the final product and the Flask web site as the earlier prototype that came first. They follow the course proposal template and the college report format. They are not a historical record of earlier milestones, and this page makes no claim about whether or when anything was submitted. Per-member roles are not stated because they have not been recorded.
+Three documents were prepared on 28 November 2026 from the current implementation (RecallAI) and the tests re-run that day. They present the Chrome extension as the final product and the Flask web site as the earlier prototype that came first. They follow the course proposal template and the college report format. They are not a historical record of earlier milestones, and this page makes no claim about whether or when anything was submitted. Member contributions are as reported by Harsh Kumar on 28 November 2026 and have not been checked against the commit history.
 
 | Document | What it is |
 |---|---|
