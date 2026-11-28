@@ -746,6 +746,10 @@
 
         for (const track of sorted) {
           if (!track.baseUrl) continue;
+          if (track.baseUrl.includes('v=') && !track.baseUrl.includes(`v=${vId}`)) {
+            console.warn('[RecallAI] Skipping foreign caption track:', track.baseUrl);
+            continue;
+          }
           const urls = [];
           for (const format of ['json3', 'srv3', 'vtt', '']) {
             try {
@@ -802,70 +806,6 @@
 
       saveTranscriptToStorage(vId, []);
       if (statusEl) statusEl.textContent = 'Captions: not found (topic mode)';
-      return [];
-
-    } catch (e) {
-      console.error('[RecallAI] Transcript error:', e);
-      if (statusEl) statusEl.textContent = 'Captions: error';
-      return [];
-    }
-  }
-
-      // Sort: English first, then any
-      const sorted = [...tracks].sort((a, b) => {
-        const ae = (a.languageCode || '').startsWith('en') ? 0 : 1;
-        const be = (b.languageCode || '').startsWith('en') ? 0 : 1;
-        return ae - be;
-      });
-
-      for (const track of sorted) {
-        if (!track.baseUrl) continue;
-        if (track.baseUrl.includes('v=') && !track.baseUrl.includes(`v=${vId}`)) {
-          console.warn('[RecallAI] Skipping foreign caption track:', track.baseUrl);
-          continue;
-        }
-        const urls = [];
-        for (const format of ['json3', 'srv3', 'vtt', '']) {
-          try {
-            const url = new URL(track.baseUrl);
-            if (format) url.searchParams.set('fmt', format);
-            else url.searchParams.delete('fmt');
-            urls.push(url.toString());
-          } catch (e) {
-            urls.push(track.baseUrl);
-            break;
-          }
-        }
-
-        for (const url of urls) {
-          // Use bg worker fetch to avoid CORS in content script
-          const rawText = await bgFetch(url);
-          if (!rawText) continue;
-          const parsed = parseTranscriptData(rawText);
-          if (parsed.length > 0) {
-            videoTranscript = parsed;
-            console.log(`[RecallAI] ${parsed.length} caption lines from`, url);
-            if (statusEl) statusEl.textContent = `Captions: ready (${parsed.length} lines)`;
-            saveTranscriptToStorage(vId, videoTranscript);
-            return videoTranscript;
-          }
-        }
-      }
-
-      // Live stream fallback: read visible on-screen captions
-      const onscreen = Array.from(document.querySelectorAll('.ytp-caption-segment'))
-        .map(el => el.textContent.trim()).filter(Boolean);
-      if (onscreen.length > 0) {
-        const t = videoEl?.currentTime || 0;
-        videoTranscript = [{ start: t, duration: 10, text: onscreen.join(' ') }];
-        if (statusEl) statusEl.textContent = 'Captions: live tracking';
-        saveTranscriptToStorage(vId, videoTranscript);
-        return videoTranscript;
-      }
-
-      saveTranscriptToStorage(vId, []);
-      if (statusEl) statusEl.textContent = 'Captions: not found (topic mode)';
-      console.warn('[RecallAI] No captions for', vId);
       return [];
 
     } catch (e) {
@@ -2183,7 +2123,7 @@ Preserve exact technical terminology, definitions, and equations. Do not repeat 
     if (pdfBtn) { pdfBtn.innerHTML = '<span>Preparing PDF…</span>'; }
 
     const vId = currentVideoId || getVideoId();
-    const renderedHtml = renderMarkdown(text, vId, capturedKeyframes);
+    const renderedHtmlLegacy = renderMarkdown(text, vId, capturedKeyframes);
 
     const printWin = window.open('', '_blank');
     if (!printWin) {
@@ -2414,7 +2354,7 @@ Preserve exact technical terminology, definitions, and equations. Do not repeat 
   </style>
 </head>
 <body>
-  ${renderedHtml}
+  ${renderedHtmlLegacy}
   <script>
     window.addEventListener('load', () => {
       setTimeout(() => {
