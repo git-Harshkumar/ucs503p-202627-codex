@@ -2,6 +2,9 @@
 
 An AI-powered browser extension that generates structured lecture notes **in parallel while you watch YouTube videos**, matching the exact format and design of the RecallAI learning platform.
 
+
+> **Status (28 November 2026).** This extension is the final RecallAI product. It generates notes by calling Gemini directly with your own API key; no server is needed. Syncing to a local Flask server at `localhost:5000` is optional, and no remote server address is built in. Checked so far: all scripts pass a syntax check and `content.js` loads in a simulated YouTube page. A full run in a real browser with a real video and Gemini key has not been recorded.
+
 ---
 
 ## ✨ Features
