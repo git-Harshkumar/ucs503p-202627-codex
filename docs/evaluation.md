@@ -24,8 +24,9 @@ project:
     watches. A Chrome extension reads the YouTube transcript and key frames,
     then uses Gemini to write overview, summary and detailed notes in English,
     Hindi and Hinglish, with clickable timestamps, an editable notes studio,
-    question answering over the notes and PDF export. A Flask platform stores
-    and serves the notes.
+    question answering over the notes and PDF export. The final product is the
+    extension; it follows an earlier Flask web prototype that is kept in the
+    repository.
   resources:
     deployment_url: TODO-HARSH   # no live demo URL found in the repo or docs
     repo_url: https://github.com/git-Harshkumar/ucs503p-202627-codex
@@ -86,7 +87,7 @@ Status: this section describes the evaluation. Parts A and D have been run; B an
 
 **A. Static inspection of the nine sample notes in the repo (done).** The repo holds notes for 3 depths x 3 languages under notes/markdown/. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file. It records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
 
-**D. Local software check (done, 28 November 2026).** Route tests with the Flask test client on a copy of code/, using a dummy key and no Gemini or AWS access, plus a syntax check of all extension scripts and a load of content.js in a simulated page. It checks that the code runs and its routes respond; it says nothing about note quality.
+**D. Local software check (done, 28 November 2026).** Two parts. (1) Prototype and backend checks: 21 route tests of the earlier Flask web prototype with the Flask test client on a copy of code/, using a dummy key and no Gemini or AWS access. These are not validation of the final extension. (2) Extension checks: a syntax check of all extension scripts and a load of content.js in a simulated YouTube page with a stubbed extension API. Neither says anything about note quality, and neither is a run in a real browser.
 
 **B. Coverage and timestamp check (pending).** Choose two or three lectures. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output. Generate the nine notes per lecture with the extension. Mark each topic present or absent per note to get coverage. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
 
@@ -94,16 +95,16 @@ Status: this section describes the evaluation. Parts A and D have been run; B an
 
 Limits: a language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
 
-How the system works, for the reader: the Chrome extension (extension/) gets transcript text from the YouTube page and calls Gemini directly from the browser with the user's own API key, including Gemini vision on key frames. It can send the notes to the Flask platform (app.py) at localhost:5000. The Whisper transcription and Tesseract OCR scripts in pipeline/ are a separate offline path, not what the extension runs.
+How the system works, for the reader: the Chrome extension (extension/) gets transcript text from the YouTube page and calls Gemini directly from the browser with the user's own API key, including Gemini vision on key frames. It can optionally send the notes to a backend, the Flask app (app.py), which is the earlier web prototype. The Whisper transcription and Tesseract OCR scripts in pipeline/ are a separate offline path, not what the extension runs.
 
 ## Results
 
 Parts B and C have not been run, so there are no coverage, timestamp-accuracy or rating results.
 
-Part D: 21 of 21 route checks pass after two code repairs (syntax errors in content.js and a dashboard notes route that had lost its decorator). The extension has not been run end to end with a real transcript or Gemini key.
+Part D: the final extension's scripts pass a syntax check after a repair of content.js, and it loads in a simulated page with no runtime error; it has not been run in a real browser with a real transcript or Gemini key. Separately, the earlier Flask prototype passes 21 of 21 route checks after one repair (a dashboard route that had lost its decorator). Those are prototype backend checks, not extension validation.
 
 Part A: nine sample notes from different lectures, so their lengths do not show depth or language effects. These observations are not validation.
 
 ## Conclusion
 
-RecallAI combines live lecture notes, three depths, three languages, timestamps, an editable studio and a notes platform in one extension and Flask app. Its coverage claim is not yet tested: the repo samples come from different lectures. Next step is parts B and C on the same lectures for all nine note types.
+The project began as a Flask web prototype and moved to a Chrome extension, which is the final version. The extension combines live lecture notes, three depths, three languages, timestamps and an editable studio; the Flask app is kept as the earlier prototype and an optional backend. Its coverage claim is not yet tested: the repo samples come from different lectures. Next step is parts B and C on the same lectures for all nine note types.
