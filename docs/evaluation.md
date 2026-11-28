@@ -35,7 +35,7 @@ documentation_details:
   install_guide: https://git-harshkumar.github.io/ucs503p-202627-codex/install/
   tutorials: https://git-harshkumar.github.io/ucs503p-202627-codex/tutorial/
   api_reference: https://git-harshkumar.github.io/ucs503p-202627-codex/api-reference/
-  blog_journal: TODO-HARSH       # none found
+  blog_journal: https://git-harshkumar.github.io/ucs503p-202627-codex/journal/   # retrospective journal written 2026-11-28; to be replaced with fuller entries
   academic:   # three reports prepared 2026-11-28 at docs/academic/; the older lab-phase report is kept there unchanged
     proposal_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/proposal.pdf   # prepared 2026-11-28 from the current implementation; not a record of an earlier submission
     progress_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/progress-report.pdf   # prepared 2026-11-28; includes real test results and known defects
