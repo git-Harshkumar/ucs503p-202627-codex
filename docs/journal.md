@@ -1,27 +1,36 @@
 # Development journal
 
-This is a retrospective journal for RecallAI, written on 28 November 2026 from the team's account of the project and the git history. It is not a set of entries written while the work happened. The team may replace it with fuller entries later.
+This journal was written on 28 November 2026. It is built from the commit history of the team's earlier repository, [Software-codex-](https://github.com/git-Harshkumar/Software-codex-), and from what Harsh Kumar reported. It was not written while the work happened. The team may replace it with fuller entries later.
 
-## Summary of the progression
+## Commit timeline
 
-RecallAI began as a Flask web prototype and became a Chrome extension, which is the final product. The web prototype stays in the repository.
+Every row is one commit in the earlier repository. Dates are the commit's author date (IST). The change column is the commit message; the last column lists the folders or files the commit touched. Rows are in date order.
 
-## Events in the git history
+| Date | Author (git name) | Commit | Change | Touched |
+|---|---|---|---|---|
+| 27 Aug 2026 | Harsh kumar | [883b46c](https://github.com/git-Harshkumar/Software-codex-/commit/883b46c) | Initial commit: clean project structure, web app and note generator | keyframes_final, pipeline, notes/json, generators |
+| 27 Aug 2026 | Harsh kumar | [2180cab](https://github.com/git-Harshkumar/Software-codex-/commit/2180cab) | Add gunicorn and configure port for Render deployment | app.py, requirements.txt |
+| 27 Aug 2026 | Harsh kumar | [4711be0](https://github.com/git-Harshkumar/Software-codex-/commit/4711be0) | Add English detailed notes and un-ignore markdown notes for deployment | notes/markdown, .gitignore |
+| 27 Aug 2026 | Harsh kumar | [3685a82](https://github.com/git-Harshkumar/Software-codex-/commit/3685a82) | Add complete set of Hindi and Hinglish notes across all levels | notes/markdown |
+| 29 Aug 2026 | Harsh kumar | [e96bec3](https://github.com/git-Harshkumar/Software-codex-/commit/e96bec3) | Added download option | notes/markdown, template, generator, app.py |
+| 31 Aug 2026 | Harsh kumar | [6e615a5](https://github.com/git-Harshkumar/Software-codex-/commit/6e615a5) | Replace shorts section with summary video player and update branding to RecallAI | template, app.py |
+| 31 Aug 2026 | Harsh kumar | [a7fc868](https://github.com/git-Harshkumar/Software-codex-/commit/a7fc868) | Include summary video and add favicon fix for Render deployment | template, summary, app.py, .gitignore |
+| 4 Sep 2026 | Harsh kumar | [a5ec3a2](https://github.com/git-Harshkumar/Software-codex-/commit/a5ec3a2) | Added video, timelines | template, generator, app.py |
+| 7 Sep 2026 | Harsh kumar | [0d5622e](https://github.com/git-Harshkumar/Software-codex-/commit/0d5622e) | Terraform added | terraform, extension, generators, template |
+| 20 Oct 2026 | Harsh kumar | [30cd173](https://github.com/git-Harshkumar/Software-codex-/commit/30cd173) | Add RecallAI Chrome extension for parallel YouTube lecture notes | extension, README, .gitignore |
+| 20 Oct 2026 | Harsh kumar | [f3550f5](https://github.com/git-Harshkumar/Software-codex-/commit/f3550f5) | Pushed the extension part | extension (studio and side panel files) |
+| 2 Nov 2026 | Harsh kumar | [eba5c99](https://github.com/git-Harshkumar/Software-codex-/commit/eba5c99) | Added some fixes | extension, terraform, pipeline, notes/markdown |
+| 3 Nov 2026 | Narmata Goel | [794a990](https://github.com/git-Harshkumar/Software-codex-/commit/794a990) | Add floating highlighter features and note actions in studio | extension (studio and side panel files) |
+| 9 Nov 2026 | Harsh kumar | [bf40411](https://github.com/git-Harshkumar/Software-codex-/commit/bf40411) | Added ask ai | extension |
+| 17 Nov 2026 | Harsh Kumar | [608470b](https://github.com/git-Harshkumar/Software-codex-/commit/608470b) | Merge pull request #6 from NarmataGoel/add-my-features | merge of the 3 Nov commit |
 
-These dates come from the commit history of the team's earlier repository. Nothing here is estimated.
+## What the history shows
 
-| Date | What the history shows |
-|---|---|
-| 27 Aug 2026 | First commit: web app and note generator, followed by the first set of English, Hindi and Hinglish notes |
-| 29 Aug 2026 | Download option added |
-| 31 Aug 2026 | Summary video player and RecallAI branding |
-| 4 Sep 2026 | Video and timelines added |
-| 7 Sep 2026 | Terraform files added |
-| 20 Oct 2026 | Chrome extension added for parallel YouTube lecture notes |
-| 2 Nov 2026 | Fixes |
-| 3 Nov 2026 | Floating highlighter and note actions in the studio (commit by Narmata Goel) |
-| 9 Nov 2026 | Ask AI added |
-| 17 Nov 2026 | Pull request with Narmata's features merged |
+- Work began on 27 Aug 2026 as a Flask web prototype with a note generator, and by the end of that day it held English, Hindi and Hinglish notes at three depths.
+- The branding was changed to RecallAI on 31 Aug 2026.
+- The Chrome extension first appears on 20 Oct 2026. After that, the commits touch the extension.
+- Fourteen of the 15 commits are by Harsh Kumar, including the 17 Nov 2026 merge. One is by Narmata Goel (3 Nov 2026); the merge brought it into the main branch.
+- No commits by Riya Sharma appear in this repository.
 
 ## Who did what
 
@@ -31,11 +40,17 @@ As reported by Harsh Kumar on 28 November 2026:
 - Riya Sharma did the API integration and documentation, and helped with the AWS deployment of the prototype.
 - Narmata Goel worked on the notes structure and on improving the notes.
 
-## Decisions
+The git history confirms the commits listed above. The rest is the team's own account.
 
-- The Chrome extension is the final product. The Flask site is the earlier prototype.
-- The extension no longer syncs to a remote server by default. It syncs to a local address, or to an address the user enters.
+## Changes made on 28 November 2026
+
+These were made in the final repository, [ucs503p-202627-codex](https://github.com/git-Harshkumar/ucs503p-202627-codex), at Harsh Kumar's request with an AI assistant. They are not part of the original team commits.
+
+- Removed a duplicated block from the extension's content script ([4df9933f](https://github.com/git-Harshkumar/ucs503p-202627-codex/commit/4df9933f)).
+- Restored a missing route in the prototype's backend ([ea400cac](https://github.com/git-Harshkumar/ucs503p-202627-codex/commit/ea400cac)).
+- Removed a hard-coded remote server address from the extension's sync list ([389dde29](https://github.com/git-Harshkumar/ucs503p-202627-codex/commit/389dde29)). The extension now syncs to a local address, or to one the user enters.
+- Rewrote the documentation and reports so the extension is the final product ([evaluation](evaluation.md)).
 
 ## Not recorded
 
-There are no dated week-by-week entries and no per-person entries. The extension has not been run end to end with a real YouTube video and Gemini key. See the [evaluation](evaluation.md).
+There are no week-by-week or per-person entries. The extension has not been run end to end with a real YouTube video and Gemini key.
