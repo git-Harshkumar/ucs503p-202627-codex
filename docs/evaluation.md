@@ -1,23 +1,27 @@
 ---
-team_name: Codex                 # "Group Name: Codex" on the cover page of the team's UCS503 report PDF
+team_name: Codex
+
 members:
   - name: Harsh Kumar
-    roll_no: 1024170027          # from the report cover page
-    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
-    strength: Chrome extension development and AI note generation   # 5-10 words
-    role: Built the Chrome extension and implemented the note generation functionality   # 5-15 words
+    roll_no: 1024170027
+    group: 3Q11
+    strength: Chrome extension development and AI note generation
+    role: Built the Chrome extension and implemented the note generation functionality
+
   - name: Riya Sharma
-    roll_no: 1024170012          # from the report cover page
-    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
+    roll_no: 1024170012
+    group: 3Q11
     strength: API integration, technical documentation and AWS deployment support
     role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment
+
   - name: Narmata Goel
-    roll_no: 1024170023          # confirmed by Harsh earlier; the attached draft repeated 1024170027
-    group: 3Q11                  # ALL CAPS class group, confirmed by Harsh Kumar
+    roll_no: 1024170023
+    group: 3Q11
     strength: Structuring study notes and improving note quality
     role: Designed the notes structure and refined the generated notes
+
 project:
-  title: RecallAI                # confirmed by Harsh (the older report PDF calls it LectureLens)
+  title: RecallAI
   subtitle: Multilingual study notes that follow a lecture video as you watch.
   abstract: >-
     RecallAI turns a lecture video into structured study notes while a student
@@ -27,23 +31,24 @@ project:
     question answering over the notes and PDF export. The final product is the
     extension; it follows an earlier Flask web prototype that is kept in the
     repository.
+
   resources:
-    deployment_url: TODO-HARSH   # no live demo URL found in the repo or docs
+    deployment_url: TODO-HARSH
     repo_url: https://github.com/git-Harshkumar/ucs503p-202627-codex
     documentation_url: https://git-harshkumar.github.io/ucs503p-202627-codex/
+
 documentation_details:
   install_guide: https://git-harshkumar.github.io/ucs503p-202627-codex/install/
   tutorials: https://git-harshkumar.github.io/ucs503p-202627-codex/tutorial/
   api_reference: https://git-harshkumar.github.io/ucs503p-202627-codex/api-reference/
-  blog_journal: https://git-harshkumar.github.io/ucs503p-202627-codex/journal/   # retrospective journal written 2026-11-28; to be replaced with fuller entries
-  academic:   # three reports prepared 2026-11-28 at docs/academic/; the older lab-phase report is kept there unchanged
-    proposal_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/proposal.pdf   # prepared 2026-11-28 from the current implementation; not a record of an earlier submission
-    progress_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/progress-report.pdf   # prepared 2026-11-28; includes real test results and known defects
-    submission_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/final-report.pdf   # prepared 2026-11-28 in the college report format; the older lab-phase PDF is kept separately
+  blog_journal: https://git-harshkumar.github.io/ucs503p-202627-codex/journal/
+
+  academic:
+    proposal_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/proposal.pdf
+    progress_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/progress-report.pdf
+    submission_pdf_url: https://git-harshkumar.github.io/ucs503p-202627-codex/academic/final-report.pdf
+
 extra:
-  # Nothing confirmed. summary/summary.mp4 in the repo is a generated
-  # revision video of an MIT 6.006 lecture, not a project pitch. Add a pitch
-  # video URL here only if you make one.
 ---
 
 # Evaluation
