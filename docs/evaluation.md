@@ -6,13 +6,13 @@ members:
     roll_no: 1024170027
     group: 3Q11
     strength: Chrome extension development and AI note generation
-    role: Built the Chrome extension and implemented the note generation functionality
+    role: Built the Chrome extension and note generation; worked with Riya on APIs, captions and AWS
 
   - name: Riya Sharma
     roll_no: 1024170012
     group: 3Q11
-    strength: API integration, technical documentation and AWS deployment support
-    role: Integrated APIs, prepared documentation and assisted with the prototype's AWS deployment
+    strength: API integration, caption extraction, documentation and AWS deployment
+    role: Worked with Harsh on APIs, caption extraction and the prototype's AWS deployment; wrote documentation
 
   - name: Narmata Goel
     roll_no: 1024170023
