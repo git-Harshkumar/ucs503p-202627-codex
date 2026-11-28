@@ -19,9 +19,15 @@ reorder them, highlight text with five colours, draw on a
 whiteboard and export the notes as HTML, JSON or
 Markdown, or print them to PDF.
 
-## Flask dashboard
+Note: the badge flow above follows the code. It has not
+been run end to end in a real browser with a real video and
+Gemini key (see the status on the home page).
 
-With `python app.py` running, open
+## Earlier web prototype (Flask dashboard)
+
+This is the first version of the project, kept in the
+repository. It is not needed to use the extension. With
+`python app.py` running, open
 <http://localhost:5000> to browse stored notes, download
 a note at a given depth and language, and play the
 generated summary video.
