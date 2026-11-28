@@ -1,6 +1,7 @@
 \documentclass{tietreport}
-\usepackage{graphicx,longtable,booktabs,array,hyperref}
+\usepackage{graphicx,float,longtable,booktabs,array,hyperref}
 \hypersetup{hidelinks}
+\setlength{\emergencystretch}{3em}
 \providecommand{\tightlist}{\setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
 \providecommand{\pandocbounded}[1]{#1}
 \TitlePageHeader{UCS503P Software Engineering Project}
@@ -13,6 +14,7 @@
 \TitlePageSubText{Group: Codex}
 \AdvisorName{Dr. Raghav B. Venkataramaiyer}
 \TitlePageFooterText{{\large Prepared on 28 November 2026 \\[0.2cm]\bfseries Computer Science and Engineering Department} \\[0.15cm] Thapar Institute of Engineering and Technology, Patiala}
+\makeatletter\@openrightfalse\makeatother
 \begin{document}
 \maketitle
 \tableofcontents
@@ -24,7 +26,7 @@ Final product: Chrome extension
 
 Team Codex
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
 \toprule
 Team member & Roll number & Contribution (as reported by Harsh Kumar, 28 Nov 2026)\tabularnewline
 \midrule
@@ -33,7 +35,7 @@ Narmata Goel & 1024170023 & Designed the notes structure and refined the generat
 Riya Sharma & 1024170012 & Worked with Harsh on APIs, caption extraction and the prototype's AWS deployment; wrote documentation\tabularnewline
 Harsh Kumar & 1024170027 & Built the Chrome extension and note generation; worked with Riya on APIs, captions and AWS\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 Thapar Institute of Engineering and Technology\\
 Instructor: Dr. Raghav B. Venkataramaiyer
@@ -64,7 +66,7 @@ From the commit history of the team's source repository: the Flask web prototype
 \hypertarget{actors-and-use-cases}{%
 \section{Actors and use cases}\label{actors-and-use-cases}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}>{\raggedright\arraybackslash}p{0.293\linewidth}@{}}
 \toprule
 ID & Use case & Actor\tabularnewline
 \midrule
@@ -77,12 +79,12 @@ UC5 & Optionally sync a lecture to the backend and search saved lectures & Stude
 UC6 & Create and manage sticky notes & Student\tabularnewline
 UC7 & View lecture timeline and summary video (if present) & Student\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{activity-and-state}{%
 \section{Activity and state}\label{activity-and-state}}
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth,height=0.45\textheight,keepaspectratio]{fig1.png}
 \caption{State diagram of the extension note-generation flow.}
@@ -91,7 +93,7 @@ UC7 & View lecture timeline and summary video (if present) & Student\tabularnewl
 \hypertarget{data-flow}{%
 \section{Data flow}\label{data-flow}}
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth,height=0.45\textheight,keepaspectratio]{fig2.png}
 \caption{Data flow diagram: capture transcript, generate notes, render and export, store and search.}
@@ -100,7 +102,7 @@ UC7 & View lecture timeline and summary video (if present) & Student\tabularnewl
 \hypertarget{software-requirements-summary}{%
 \section{Software requirements (summary)}\label{software-requirements-summary}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
 \toprule
 ID & Requirement\tabularnewline
 \midrule
@@ -114,7 +116,7 @@ FR6 (optional backend) & The backend shall store and search lectures in S3 and D
 NFR1 & The API key is supplied by the user and never committed to the repository.\tabularnewline
 NFR2 & Infrastructure is reproducible from Terraform.\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{user-stories}{%
 \section{User stories}\label{user-stories}}
@@ -135,7 +137,7 @@ NFR2 & Infrastructure is reproducible from Terraform.\tabularnewline
 \hypertarget{module-structure}{%
 \section{Module structure}\label{module-structure}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
 \toprule
 Module & Responsibility\tabularnewline
 \midrule
@@ -144,15 +146,15 @@ Module & Responsibility\tabularnewline
 \texttt{background.js} & Gemini REST calls with model fallback, API key handling, transcript fallback\tabularnewline
 \texttt{popup\ /\ sidepanel\ /\ studio\ /\ print} & Extension pages for key setup, review and printing\tabularnewline
 \texttt{app.py} (earlier prototype, optional backend) & Flask REST API and dashboard\tabularnewline
-\texttt{pipeline/s3\_storage.py,\ cloud\_db.py} (optional backend) & S3 and DynamoDB access\tabularnewline
+\texttt{pipeline/s3\_\allowbreak{}storage.py,\ cloud\_\allowbreak{}db.py} (optional backend) & S3 and DynamoDB access\tabularnewline
 \texttt{terraform/} (optional backend) & AWS resources\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{routes-of-the-earlier-web-prototype-optional-backend}{%
 \section{Routes of the earlier web prototype (optional backend)}\label{routes-of-the-earlier-web-prototype-optional-backend}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
 \toprule
 Group & Routes\tabularnewline
 \midrule
@@ -163,7 +165,7 @@ Notes records & POST/GET /api/notes, GET /api/notes/search, GET/PUT/DELETE /api/
 Cloud & POST /api/cloud/save-note, /api/cloud/search; GET /api/cloud/saved-lectures, /api/cloud/note/\textless id\textgreater{}\tabularnewline
 Other & POST /api/sync-lecture, /api/sticky (CRUD), /api/lecture-timeline, /api/summary-video, /api/shorts\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{implementation}{%
 \chapter{Implementation}\label{implementation}}
@@ -171,7 +173,7 @@ Other & POST /api/sync-lecture, /api/sticky (CRUD), /api/lecture-timeline, /api/
 \hypertarget{component-and-deployment}{%
 \section{Component and deployment}\label{component-and-deployment}}
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth,height=0.45\textheight,keepaspectratio]{fig3.png}
 \caption{Deployment view. The extension calls Gemini directly. The Terraform files describe the optional backend: EC2 running Flask, S3, DynamoDB, IAM role, security group.}
@@ -180,12 +182,12 @@ Other & POST /api/sync-lecture, /api/sticky (CRUD), /api/lecture-timeline, /api/
 \hypertarget{configuration}{%
 \section{Configuration}\label{configuration}}
 
-Extension: the user's Gemini API key, entered in the popup. Optional sync tries localhost only; a remote backend address can be entered in the popup (an earlier built-in AWS default was removed on 28 November 2026). Backend environment variables: \texttt{GEMINI\_API\_KEY}, \texttt{AWS\_REGION}, \texttt{S3\_NOTES\_BUCKET}, \texttt{DYNAMODB\_NOTES\_TABLE}, \texttt{DYNAMODB\_CHUNKS\_TABLE}.
+Extension: the user's Gemini API key, entered in the popup. Optional sync tries localhost only; a remote backend address can be entered in the popup (an earlier built-in AWS default was removed on 28 November 2026). Backend environment variables: \texttt{GEMINI\_\allowbreak{}API\_\allowbreak{}KEY}, \texttt{AWS\_\allowbreak{}REGION}, \texttt{S3\_\allowbreak{}NOTES\_\allowbreak{}BUCKET}, \texttt{DYNAMODB\_\allowbreak{}NOTES\_\allowbreak{}TABLE}, \texttt{DYNAMODB\_\allowbreak{}CHUNKS\_\allowbreak{}TABLE}.
 
 \hypertarget{screenshot}{%
 \section{Screenshot}\label{screenshot}}
 
-\begin{figure}
+\begin{figure}[H]
 \centering
 \includegraphics[width=0.9\linewidth,height=0.45\textheight,keepaspectratio]{fig4.png}
 \caption{Earlier web prototype dashboard captured in headless Chrome on 28 November 2026 (dummy key, temporary copy of the repaired code). The boxes in the language tabs are a missing-font effect of the test browser.}
@@ -202,7 +204,7 @@ Two groups of checks. Extension (final product): static syntax checks and a load
 \hypertarget{extension-checks-final-product}{%
 \section{Extension checks (final product)}\label{extension-checks-final-product}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.455\linewidth}>{\raggedright\arraybackslash}p{0.455\linewidth}@{}}
 \toprule
 Check & Observed\tabularnewline
 \midrule
@@ -213,23 +215,23 @@ Load \texttt{content.js} in a simulated YouTube page (jsdom, stubbed extension A
 Sync targets (mocked network, background.js) & Only 127.0.0.1:5000 and localhost:5000 are requested, plus a user-entered address if set; the old built-in AWS address is no longer requested, even if saved in storage\tabularnewline
 Real Chrome, real video, real Gemini key & \textbf{Not run}\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 \hypertarget{backend-route-tests-earlier-web-prototype-not-validation-of-the-extension}{%
 \section{Backend route tests (earlier web prototype, not validation of the extension)}\label{backend-route-tests-earlier-web-prototype-not-validation-of-the-extension}}
 
-\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}>{\raggedright\arraybackslash}p{0.164\linewidth}@{}}
+{\small\begin{longtable}[]{@{}>{\raggedright\arraybackslash}p{0.06\linewidth}>{\raggedright\arraybackslash}p{0.22\linewidth}>{\raggedright\arraybackslash}p{0.18\linewidth}>{\raggedright\arraybackslash}p{0.35\linewidth}>{\raggedright\arraybackslash}p{0.07\linewidth}@{}}
 \toprule
 ID & Test & Expected & Actual (observed) & Result\tabularnewline
 \midrule
 \endhead
 T01 & Dashboard page loads & HTTP 200, HTML & HTTP 200, 83126 bytes & Pass\tabularnewline
 T02 & Key check with no key configured & HTTP 200, JSON reporting no key & HTTP 200 \{'configured': False, 'masked': ''\} & Pass\tabularnewline
-T03 & Guarded route without a key & HTTP 401 code NO\_API\_KEY & HTTP 401 \{'code': 'NO\_API\_KEY', 'error': 'API key not configured'\} & Pass\tabularnewline
+T03 & Guarded route without a key & HTTP 401 code NO\_\allowbreak{}API\_\allowbreak{}KEY & HTTP 401 \{'code': 'NO\_\allowbreak{}API\_\allowbreak{}KEY', 'error': 'API key not configured'\} & Pass\tabularnewline
 T04 & Raw notes, overview / english & HTTP 200, non-empty text & HTTP 200, 13504 bytes & Pass\tabularnewline
 T05 & Raw notes, summary / hindi & HTTP 200, non-empty text & HTTP 200, 18391 bytes & Pass\tabularnewline
 T06 & Raw notes, detailed / hinglish & HTTP 200, non-empty text & HTTP 200, 14069 bytes & Pass\tabularnewline
-T07 & Download notes as Markdown (overview, english) & HTTP 200 attachment & HTTP 200 attachment; filename=notes\_overview\_english.md & Pass\tabularnewline
+T07 & Download notes as Markdown (overview, english) & HTTP 200 attachment & HTTP 200 attachment; filename=notes\_\allowbreak{}overview\_\allowbreak{}english.md & Pass\tabularnewline
 T08 & Printable HTML page (summary, english) & HTTP 200, HTML & HTTP 200, 13447 bytes & Pass\tabularnewline
 T09 & Invalid depth level rejected & HTTP 400 & HTTP 400 & Pass\tabularnewline
 T10 & Missing language file & HTTP 404 & HTTP 404 & Pass\tabularnewline
@@ -239,13 +241,13 @@ T13 & Lecture timeline save and read & HTTP 200/201 then 200 & POST 200, GET 200
 T14 & Cloud search endpoint with empty query & HTTP 400 (handled, no crash) & HTTP 400 & Pass\tabularnewline
 T15 & Summary video metadata when no video is in the repo & HTTP 404 JSON available=false & HTTP 404 \{'available': False\} & Pass\tabularnewline
 T16 & CORS preflight on an API route & HTTP 200, Allow-Origin header & HTTP 200, ACAO * & Pass\tabularnewline
-T17 & Dashboard notes route, overview / english & HTTP 200 JSON with html and filename & HTTP 200, html 13480 chars, filename notes\_overview\_english.md & Pass\tabularnewline
+T17 & Dashboard notes route, overview / english & HTTP 200 JSON with html and filename & HTTP 200, html 13480 chars, filename notes\_\allowbreak{}overview\_\allowbreak{}english.md & Pass\tabularnewline
 T18 & Dashboard notes route, all 3 levels x 3 languages & 9 of 9 return HTML & 9 of 9 level/language pairs returned HTTP 200 with html & Pass\tabularnewline
 T19 & Dashboard notes route, invalid level & HTTP 400 & HTTP 400 & Pass\tabularnewline
 T20 & Dashboard notes route, language with no notes file & HTTP 200 with a 'not yet generated' message & HTTP 200, html says not yet generated: True & Pass\tabularnewline
-T21 & Dashboard notes route without a key & HTTP 401 code NO\_API\_KEY & HTTP 401 & Pass\tabularnewline
+T21 & Dashboard notes route without a key & HTTP 401 code NO\_\allowbreak{}API\_\allowbreak{}KEY & HTTP 401 & Pass\tabularnewline
 \bottomrule
-\end{longtable}
+\end{longtable}}
 
 The first run had 5 failures caused by the test setup and a missing package in the test environment. The table shows the final run, 21 of 21 passing. Tests T17 to T21 were added after the dashboard notes route was repaired; against the code before the repair T17 to T20 failed with HTTP 404.
 
@@ -255,7 +257,7 @@ The first run had 5 failures caused by the test setup and a missing package in t
 \begin{itemize}
 \tightlist
 \item
-  Python: 21 files compile on 3.10 except \texttt{generate\_notes\_v2.py} (needs 3.12+).
+  Python: 21 files compile on 3.10 except \texttt{generate\_\allowbreak{}notes\_\allowbreak{}v2.py} (needs 3.12+).
 \item
   Data: all JSON files parse.
 \end{itemize}
