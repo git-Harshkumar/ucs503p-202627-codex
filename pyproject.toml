@@ -33,6 +33,12 @@ dependencies = ["click"]
 Homepage = "https://github.com/git-Harshkumar/ucs503p-202627-codex"
 Issues = "https://github.com/git-Harshkumar/ucs503p-202627-codex/issues"
 
+# RecallAI is not distributed as a Python package. The extension is loaded
+# unpacked in the browser and the Flask prototype runs from code/app.py.
+# This file keeps the project metadata only.
+[tool.hatch.build.targets.wheel]
+bypass-selection = true
+
 # Adapted from https://stackoverflow.com/a/50156706
 [tool.pytest.ini_options]
 pythonpath = [
