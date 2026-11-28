@@ -101,9 +101,9 @@ How the system works, for the reader: the Chrome extension (extension/) gets tra
 
 Parts B and C have not been run, so there are no coverage, timestamp-accuracy or rating results.
 
-Part D: the final extension's scripts pass a syntax check after a repair of content.js, and it loads in a simulated page with no runtime error; it has not been run in a real browser with a real transcript or Gemini key. Separately, the earlier Flask prototype passes 21 of 21 route checks after one repair (a dashboard route that had lost its decorator). Those are prototype backend checks, not extension validation.
+Part D: the extension's scripts pass a syntax check after a content.js repair and load in a simulated page; it has not run in a real browser with a real transcript or Gemini key. The earlier Flask prototype passes 21 of 21 route checks after one repair; these are prototype backend checks, not extension validation.
 
-Part A: nine sample notes from different lectures, so their lengths do not show depth or language effects. These observations are not validation.
+Part A: the nine samples come from different lectures, so they show nothing about depth or language effects.
 
 ## Conclusion
 
