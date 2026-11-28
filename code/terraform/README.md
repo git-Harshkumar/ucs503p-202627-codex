@@ -1,5 +1,7 @@
 # 🚀 AWS Free Tier Deployment Guide (Terraform)
 
+> **Status (28 November 2026).** These files deploy the optional Flask backend (the earlier web prototype), not the Chrome extension. The extension generates notes without any server. The AWS server from this setup is not running, and the extension no longer has an AWS address built in. The cost figures below describe the AWS Free Tier at the time of writing; check current AWS pricing before using them.
+
 Deploy the **AI Lecture Notes & RecallAI Web Platform** on AWS for **100% FREE ($0.00)** using Terraform and EC2 Free Tier resources.
 
 ---
