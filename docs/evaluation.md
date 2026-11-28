@@ -53,17 +53,31 @@ extra:
 
 # Evaluation
 
-Claim, setup and results for RecallAI. This page follows the template of the course.
+Claim, setup and results for RecallAI. This page follows the course template.
+
+**Links:** [Repository](https://github.com/git-Harshkumar/ucs503p-202627-codex) · [Documentation](https://git-harshkumar.github.io/ucs503p-202627-codex/) · [Install guide](https://git-harshkumar.github.io/ucs503p-202627-codex/install/) · [Tutorials](https://git-harshkumar.github.io/ucs503p-202627-codex/tutorial/) · [API reference](https://git-harshkumar.github.io/ucs503p-202627-codex/api-reference/) · [Journal](https://git-harshkumar.github.io/ucs503p-202627-codex/journal/)
+
+**Reports (PDF):** [Proposal](https://git-harshkumar.github.io/ucs503p-202627-codex/academic/proposal.pdf) · [Progress report](https://git-harshkumar.github.io/ucs503p-202627-codex/academic/progress-report.pdf) · [Final report](https://git-harshkumar.github.io/ucs503p-202627-codex/academic/final-report.pdf)
+
+---
 
 ## About
 
-Students watch long lecture videos and later cannot find what mattered, especially when the lecture language is not the one they think in. RecallAI sits beside a YouTube lecture and writes notes as the video plays. The student picks how short or detailed the notes are and whether they come in English, Hindi or Hinglish. Each note links back to the moment in the video it came from, and the student can edit, highlight, ask questions about the notes, and export them.
+Students watch long lecture videos and later cannot find what mattered, especially when the lecture language is not the one they think in.
+
+RecallAI sits beside a YouTube lecture and writes notes as the video plays. The student picks how short or detailed the notes are and whether they come in English, Hindi or Hinglish.
+
+Each note links back to the moment in the video it came from. The student can also edit, highlight, ask questions about the notes, and export them.
+
+---
 
 ## Intent
 
-Lecture videos are now a main source for revision. Re-watching a two-hour lecture before an exam is slow, and taking notes while listening splits attention. The project aims to support students who revise in Hindi or Hinglish and to use what is drawn on the board or slides, not only the spoken words.
+Lecture videos are now a main source for revision. Re-watching a two-hour lecture before an exam is slow, and taking notes while listening splits attention.
 
-Use cases the project targets:
+The project aims to support students who revise in Hindi or Hinglish and to use what is drawn on the board or slides, not only the spoken words.
+
+### Use cases
 
 - Live notes beside a lecture while it plays.
 - A short overview or a full detailed set before an exam.
@@ -71,40 +85,77 @@ Use cases the project targets:
 - Jumping from a note back to the exact point in the video.
 - Asking a question and getting an answer grounded in the saved notes.
 
-Pain points: time spent re-watching, attention lost to note-taking, language barriers, and diagrams that plain-text notes drop.
+### Pain points
 
-Claim: automatically generated, timestamp-linked notes at three depths and three languages can give a student usable coverage of a lecture without re-watching it. Section "Experimental Setup" describes how this is to be checked.
+- Time spent re-watching.
+- Attention lost to note-taking.
+- Language barriers.
+- Diagrams that plain-text notes drop.
+
+### Claim
+
+Automatically generated, timestamp-linked notes at three depths and three languages can give a student usable coverage of a lecture without re-watching it. The Experimental Setup section describes how this is to be checked.
+
+---
 
 ## Problem Statement
 
 Students need lecture notes that are easy to revise without losing important information. RecallAI aims to convert a lecture video into notes based on the student's chosen detail level and language:
 
-N(video, detail level, language) = notes
+> N(video, detail level, language) = notes
 
 The notes should cover the lecture's main topics and link each timestamp to the relevant moment in the video. Overview, summary and detailed modes should provide progressively more detail. English, Hindi and Hinglish versions should preserve the same meaning at each level. The problem is to meet these requirements together within the Chrome extension.
 
+---
+
 ## Experimental Setup
 
-Status: this section describes the evaluation. Parts A and D have been run; B and C are pending.
+**Status:** parts A and D have been run. Parts B and C are pending.
 
-**A. Static inspection of the nine sample notes in the repo (done).** The repo holds notes for 3 depths x 3 languages under notes/markdown/. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file. It records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
+### A. Static inspection of the sample notes (done)
 
-**D. Local software check (done, 28 November 2026).** Two parts. (1) Prototype and backend checks: 21 route tests of the earlier Flask web prototype with the Flask test client on a copy of code/, using a dummy key and no Gemini or AWS access. These are not validation of the final extension. (2) Extension checks: a syntax check of all extension scripts and a load of content.js in a simulated YouTube page with a stubbed extension API. Neither says anything about note quality, and neither is a run in a real browser.
+The repo holds nine sample notes (3 depths x 3 languages) under `notes/markdown/`. We counted words (excluding embedded SVG), headings and `[MM:SS]` timestamps in each file.
 
-**B. Coverage and timestamp check (pending).** Choose two or three lectures. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output. Generate the nine notes per lecture with the extension. Mark each topic present or absent per note to get coverage. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
+This records what the samples contain and which lecture each is about. It does not test the running software and does not measure coverage or timestamp accuracy.
 
-**C. Student rating (pending).** Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system or source made each note and shuffle the order. The language itself cannot be hidden, so ratings are compared within a language, not across languages.
+### D. Local software check (done, 28 November 2026)
 
-Limits: a language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
+1. **Prototype and backend:** 21 route tests of the earlier Flask web prototype, using the Flask test client on a copy of `code/`, with a dummy key and no Gemini or AWS access. These are not validation of the final extension.
+2. **Extension:** a syntax check of all extension scripts, and a load of `content.js` in a simulated YouTube page with a stubbed extension API.
+
+Neither says anything about note quality, and neither is a run in a real browser.
+
+### B. Coverage and timestamp check (pending)
+
+1. Choose two or three lectures.
+2. Before reading any generated note, write the topic list T by hand from the lecture, so the list is not biased by the output.
+3. Generate the nine notes per lecture with the extension.
+4. Mark each topic present or absent per note to get coverage.
+5. Sample 20 cited timestamps per detailed note and check each against the video, allowing a tolerance set before checking.
+
+### C. Student rating (pending)
+
+Ask two or three classmates who read the language of the notes they rate to score clarity and usefulness from 1 to 5. Hide which system or source made each note and shuffle the order.
+
+The language itself cannot be hidden, so ratings are compared within a language, not across languages.
+
+### Limits
+
+A language model gives different output each run, the sample is small, the topic list is made by the author, and the raters are classmates. The results should be read as evidence for this project, not a general benchmark.
+
+---
 
 ## Results
 
 Parts B and C have not been run, so there are no coverage, timestamp-accuracy or rating results.
 
-Part D: the extension's scripts pass a syntax check after a content.js repair and load in a simulated page; it has not run in a real browser with a real transcript or Gemini key. The earlier Flask prototype passes 21 of 21 route checks after one repair; these are prototype backend checks, not extension validation.
+- **Part D:** the extension's scripts pass a syntax check after a `content.js` repair and load in a simulated page. It has not run in a real browser with a real transcript or Gemini key. The earlier Flask prototype passes 21 of 21 route checks after one repair; these are prototype backend checks, not extension validation.
+- **Part A:** the nine samples come from different lectures, so they show nothing about depth or language effects.
 
-Part A: the nine samples come from different lectures, so they show nothing about depth or language effects.
+---
 
 ## Conclusion
 
-The project began as a Flask web prototype and moved to a Chrome extension, which is the final version. The extension combines live lecture notes, three depths, three languages, timestamps and an editable studio; the Flask app is kept as the earlier prototype and an optional backend. Its coverage claim is not yet tested: the repo samples come from different lectures. Next step is parts B and C on the same lectures for all nine note types.
+The project began as a Flask web prototype and moved to a Chrome extension, which is the final version. The extension combines live lecture notes, three depths, three languages, timestamps and an editable studio. The Flask app is kept as the earlier prototype and an optional backend.
+
+Its coverage claim is not yet tested: the repo samples come from different lectures. The next step is parts B and C on the same lectures for all nine note types.
