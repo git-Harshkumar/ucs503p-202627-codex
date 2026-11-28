@@ -1,3 +1,50 @@
+---
+team_name: Codex                 # "Group Name: Codex" on the cover page of the team's UCS503 report PDF
+members:
+  - name: Narmata Goel
+    roll_no: 1024170023          # from the report cover page
+    group: 3C5A                  # template default; confirm each member's actual group
+    strength: TODO-TEAM          # 5-10 words
+    role: TODO-TEAM              # 5-15 words
+  - name: Riya Sharma
+    roll_no: 1024170012          # from the report cover page
+    group: 3C5A
+    strength: TODO-TEAM
+    role: TODO-TEAM
+  - name: Harsh Kumar
+    roll_no: 1024170027          # from the report cover page
+    group: 3C5A
+    strength: TODO-TEAM
+    role: TODO-TEAM
+project:
+  title: RecallAI                # confirmed by Harsh (the older report PDF calls it LectureLens)
+  subtitle: Multilingual study notes that follow a lecture video as you watch.
+  abstract: >-
+    RecallAI turns a lecture video into structured study notes while a student
+    watches. A Chrome extension reads the YouTube transcript and key frames,
+    then uses Gemini to write overview, summary and detailed notes in English,
+    Hindi and Hinglish, with clickable timestamps, an editable notes studio,
+    question answering over the notes and PDF export. A Flask platform stores
+    and serves the notes.
+  resources:
+    deployment_url: TODO-HARSH   # no live demo URL found in the repo or docs
+    repo_url: https://github.com/git-Harshkumar/ucs503p-202627-codex
+    documentation_url: https://github.com/git-Harshkumar/ucs503p-202627-codex/tree/master/docs   # GitHub docs folder for now; replace with the Pages URL once it serves the mkdocs site
+documentation_details:
+  install_guide: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/install.md
+  tutorials: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/tutorial.md
+  api_reference: https://github.com/git-Harshkumar/ucs503p-202627-codex/blob/master/docs/api-reference.md
+  blog_journal: TODO-HARSH       # none found
+  academic:   # the older lab-phase report is at docs/academic/ but is not a proposal, progress or submission report
+    proposal_pdf_url: TODO-HARSH   # no Codex proposal PDF exists yet; project-proposal/main.pdf is the course template sample
+    progress_pdf_url: TODO-HARSH
+    submission_pdf_url: TODO-HARSH
+extra:
+  # Nothing confirmed. summary/summary.mp4 in the repo is a generated
+  # revision video of an MIT 6.006 lecture, not a project pitch. Add a pitch
+  # video URL here only if you make one.
+---
+
 # Evaluation
 
 Claim, setup and results for RecallAI. This page follows the template of the course.
